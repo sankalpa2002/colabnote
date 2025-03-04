@@ -1,0 +1,596 @@
+<%
+  /* Content for the sections below the notepad. Edit the text here. */
+  const steps = [
+    { t: "Open a note", d: "Visit the site and a fresh note is ready. Just start typing. No account needed." },
+    { t: "Share the link", d: "Copy the link from the address bar at the top and send it to anyone you want to write with." },
+    { t: "Write together", d: "Everyone on the link edits the same note, and changes appear for all of them live." }
+  ];
+  const features = [
+    { t: "Real-time sync", d: "Changes show up for everyone on the link within a moment. No refreshing, no files to send around.", i: "M13 10V3L4 14h7v7l9-11h-7z" },
+    { t: "Live cursors", d: "See who is connected and where they are typing, so you never write over each other.", i: "M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.12 2.122m-5.657 5.656l-2.12 2.122" },
+    { t: "Your own link", d: "Pick a readable address for your note, like a team or class name. It can be set once.", i: "M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" },
+    { t: "PIN lock", d: "Protect a note with a 4-digit PIN. Require it to view the note, to edit it, or both.", i: "M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" },
+    { t: "Light and dark mode", d: "A calm cream theme by day and an easy dark theme by night. Switch any time.", i: "M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" },
+    { t: "Works on your phone", d: "The notepad fits small screens, so you can write on your phone and pick it up on your laptop.", i: "M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" },
+    { t: "One-click copy", d: "Copy the whole note with one button and paste it wherever you need it.", i: "M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" },
+    { t: "Free and open source", d: "Free to use, with the code open under the MIT license. Read it, fork it, improve it.", i: "M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" }
+  ];
+  const useCases = [
+    { t: "Meeting notes", d: "Everyone adds to one shared page while the meeting happens." },
+    { t: "Study groups", d: "Build shared revision notes with classmates, from any device." },
+    { t: "Code and snippets", d: "Share commands, config or code with a teammate in seconds." },
+    { t: "Move text between devices", d: "Paste on your phone, copy on your laptop. No email to yourself." }
+  ];
+  const faqs = [
+    { q: "Do I need an account or sign-up?", a: "No. Open the site, start typing and share the link. There is nothing to install and no sign-up." },
+    { q: "How many people can edit the same note?", a: "Anyone who has the link can join. The counter at the top shows how many people are connected right now." },
+    { q: "Can I stop other people from viewing or editing my note?", a: "Yes. Use the lock button to set a 4-digit PIN. You can require it to view the note, to edit it, or both." },
+    { q: "Is my note private?", a: "Anyone with the link can open a note, so share it only with people you trust and add a PIN lock for extra protection. Do not store passwords or other highly sensitive information in a shared note." },
+    { q: "Does it work offline?", a: "No. Changes sync live between people, so you need an internet connection." },
+    { q: "Can I write in Sinhala, Tamil or other languages?", a: "Yes. The editor uses UTF-8, so you can type in Sinhala, Tamil, English and many other languages." },
+    { q: "Is it free and open source?", a: "Yes. It is free to use and open source under the MIT license." }
+  ];
+%>
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <title>Collaborative Notepad - Real-Time Collaborative Note Taking | Free & Open Source</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Free real-time collaborative notepad for teams, students, and remote workers. Share notes instantly, no sign-up required. Open-source, secure, and ephemeral.">
+    <meta name="keywords" content="collaborative notepad, real-time notes, shared notepad, online notepad, team collaboration, note sharing, free notepad, open source notepad, markdown editor">
+    <meta name="author" content="sh13y">
+    <meta name="robots" content="index, follow">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://colabnote.isuru.eu.org/<%= note.url %>">
+    
+    <!-- Open Graph & Social Cards -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Collaborative Notepad - Real-Time Note Sharing">
+    <meta property="og:description" content="Free real-time collaborative notepad. Share notes instantly, no sign-up required.">
+    <meta property="og:url" content="https://colabnote.isuru.eu.org/<%= note.url %>">
+    <meta property="og:site_name" content="Collaborative Notepad">
+    <meta property="og:image" content="https://colabnote.isuru.eu.org/assets/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Collaborative Notepad - Real-Time Note Sharing">
+    <meta name="twitter:description" content="Free real-time collaborative notepad. Share notes instantly, no sign-up required.">
+    <meta name="twitter:image" content="https://colabnote.isuru.eu.org/assets/twitter-card.png">
+    
+    <!-- Theme & Icons -->
+    <meta name="theme-color" content="#606c38">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path fill='%23606c38' d='M471.6 21.7c-21.9-21.9-57.3-21.9-79.2 0L362.3 51.7l97.9 97.9 30.1-30.1c21.9-21.9 21.9-57.3 0-79.2L471.6 21.7zm-299.2 220c-6.1 6.1-10.8 13.6-13.5 21.9l-29.6 88.8c-2.9 8.6-.6 18.1 5.8 24.6s15.9 8.7 24.6 5.8l88.8-29.6c8.2-2.7 15.7-7.4 21.9-13.5L437.7 172.3 339.7 74.3 172.4 241.7zM96 64C43 64 0 107 0 160V416c0 53 43 96 96 96H352c53 0 96-43 96-96V320c0-17.7-14.3-32-32-32s-32 14.3-32 32v96c0 17.7-14.3 32-32 32H96c-17.7 0-32-14.3-32-32V160c0-17.7 14.3-32 32-32h96c17.7 0 32-14.3 32-32s-14.3-32-32-32H96z'/></svg>"/>
+
+    <!-- Google Fonts & Tailwind CDN -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              earth: {
+                cream: '#fefae0',
+                creamDark: '#f7f4d3',
+                olive: '#606c38',
+                oliveDark: '#4d572c',
+                forest: '#283618',
+                burnt: '#bc6c25',
+                terracotta: '#dda15e',
+                muted: '#737f51',
+                darkBg: '#182012',
+                darkCard: '#212c1a',
+                darkEditor: '#1c2616',
+                darkBorder: '#354522',
+              }
+            },
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+              mono: ['"JetBrains Mono"', 'monospace'],
+            }
+          }
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="/css/theme.css?v=3.0.6-lock">
+    
+    <!-- JSON-LD Structured Data for SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Collaborative Notepad",
+      "url": "https://colabnote.isuru.eu.org/",
+      "description": "Free real-time collaborative notepad with live cursor synchronization.",
+      "applicationCategory": "ProductivityApplication",
+      "operatingSystem": "Web Browser",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "creator": { "@type": "Person", "name": "sh13y" }
+    }
+    </script>
+
+    <!-- JSON-LD FAQ (built from the same FAQ list shown on the page) -->
+    <script type="application/ld+json"><%- JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": faqs.map(function (f) {
+        return { "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } };
+      })
+    }) %></script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WH07CK2H38"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-WH07CK2H38');
+    </script>
+
+    <script>
+      // Lock info injected server-side for instant lock state (no Socket.IO wait)
+      window.__lockInfo = JSON.parse(document.getElementById('lock-info').textContent || '{}');
+      window.__browserId = localStorage.getItem('browserId');
+      if (!window.__browserId) {
+        window.__browserId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'usr_' + Math.random().toString(36).substring(2, 9);
+        localStorage.setItem('browserId', window.__browserId);
+      }
+      document.cookie = 'browserId=' + encodeURIComponent(window.__browserId) + '; path=/; max-age=31536000; SameSite=Lax';
+      window.__isOwner = Boolean(window.__lockInfo.isOwner || (window.__lockInfo.ownerBrowserId && window.__lockInfo.ownerBrowserId === window.__browserId));
+    </script>
+</head>
+<body class="bg-earth-cream text-earth-forest font-sans min-h-screen flex flex-col transition-colors duration-300 antialiased selection:bg-earth-terracotta/30 selection:text-earth-forest dark:bg-earth-darkBg dark:text-earth-cream">
+
+  <!-- App shell: the notepad fills the first screen exactly -->
+  <div id="appShell" class="flex flex-col flex-shrink-0 h-screen h-[100dvh] max-h-[100dvh] overflow-hidden">
+
+  <!-- Main Top Header -->
+  <header class="sticky top-0 z-40 bg-earth-cream/90 dark:bg-earth-darkBg/90 backdrop-blur-md border-b border-earth-olive/20 dark:border-earth-darkBorder transition-colors flex-shrink-0">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-1.5 sm:py-3 flex flex-col sm:flex-row items-center gap-1.5 sm:gap-4">
+      
+      <!-- Brand (centered on mobile, left on desktop) -->
+      <a href="/" class="flex items-center gap-2 group text-decoration-none flex-shrink-0">
+        <div class="w-7 h-7 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-earth-olive text-earth-cream flex items-center justify-center shadow-sm sm:shadow-md shadow-earth-olive/20 ring-1 sm:ring-2 ring-earth-olive/30 group-hover:scale-105 transition-transform">
+          <svg class="w-3.5 h-3.5 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+          </svg>
+        </div>
+        <div class="text-center sm:text-left">
+          <div class="flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2">
+            <h1 class="text-xs sm:text-lg font-bold tracking-tight text-earth-forest dark:text-earth-cream leading-none">Collaborative Notepad</h1>
+            <span class="px-1.5 py-0.2 rounded-full text-[9px] sm:text-[10px] font-semibold bg-earth-olive/15 text-earth-oliveDark dark:bg-earth-olive/30 dark:text-earth-terracotta uppercase tracking-wider">v3.0</span>
+          </div>
+          <p class="text-[9px] sm:text-xs text-earth-forest/70 dark:text-earth-cream/60 leading-tight mt-0.5">Real-time collaborative note editor</p>
+        </div>
+      </a>
+
+      <!-- Controls Row (URL bar + actions) -->
+      <div class="flex items-center gap-1.5 sm:gap-4 w-full sm:w-auto sm:flex-1 justify-between sm:justify-end">
+
+        <!-- Custom URL Slug Bar -->
+        <div class="flex-1 max-w-xs sm:max-w-lg min-w-0">
+          <div class="relative flex items-center rounded-lg sm:rounded-xl bg-white/80 dark:bg-earth-darkCard/80 border border-earth-olive/25 dark:border-earth-darkBorder shadow-sm focus-within:border-earth-olive focus-within:ring-2 focus-within:ring-earth-olive/20 transition-all p-0.5 sm:p-1">
+            <div class="pl-1.5 pr-0.5 sm:pl-2 sm:pr-1 flex items-center pointer-events-none text-earth-forest/50 dark:text-earth-cream/40">
+              <svg class="w-3 h-3 sm:w-4 sm:h-4 text-earth-olive" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+              </svg>
+            </div>
+            <input type="text" id="urlSlugInput" value="<%= note.url %>" <%= note.customUrlLocked ? 'disabled' : '' %> class="w-full bg-transparent border-0 font-mono text-[11px] sm:text-xs font-medium text-earth-forest dark:text-earth-cream focus:outline-none focus:ring-0 px-1 py-0.5 sm:py-1 disabled:cursor-not-allowed disabled:opacity-60" placeholder="room-name">
+            <div class="flex items-center gap-0.5 flex-shrink-0">
+              <!-- Set URL (icon-only) -->
+              <button id="setUrlBtn" <%= note.customUrlLocked ? 'disabled' : '' %> class="p-1 sm:p-2 rounded-md sm:rounded-lg bg-earth-olive/10 hover:bg-earth-olive text-earth-olive hover:text-white dark:bg-earth-olive/30 dark:hover:bg-earth-olive transition-colors disabled:cursor-not-allowed disabled:opacity-40" title="<%= note.customUrlLocked ? 'Custom URL cannot be changed again' : 'Set URL' %>">
+                <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+              </button>
+              <!-- Copy Link (icon-only) -->
+              <button id="copyLinkBtn" class="p-1 sm:p-2 rounded-md sm:rounded-lg bg-earth-burnt/10 hover:bg-earth-burnt text-earth-burnt hover:text-white dark:bg-earth-burnt/20 dark:hover:bg-earth-burnt transition-colors" title="Copy link">
+                <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Items & Presence -->
+        <div class="flex items-center gap-1 sm:gap-3 flex-shrink-0">
+          <!-- Online active users indicator pill -->
+          <div id="statusIndicator" class="flex items-center bg-white/80 dark:bg-earth-darkCard border border-earth-olive/20 dark:border-earth-darkBorder rounded-full px-1.5 py-0.5 sm:pl-2 sm:pr-3 sm:py-1 gap-1 sm:gap-1.5 shadow-sm">
+            <span class="flex h-1.5 w-1.5 sm:h-2 sm:w-2 relative">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-1.5 w-1.5 sm:h-2 sm:w-2 bg-emerald-500"></span>
+            </span>
+            <span id="userCount" class="text-[9px] sm:text-xs font-semibold text-earth-forest dark:text-earth-cream whitespace-nowrap">1</span>
+            
+            <!-- Collaborator Avatars list -->
+            <div id="collaboratorAvatars" class="hidden sm:flex -space-x-1.5 ml-0.5">
+              <!-- Avatars injected dynamically by notepad.js -->
+            </div>
+          </div>
+
+          <!-- New Note Action Button -->
+          <button id="newNoteBtn" class="inline-flex items-center gap-1 p-1.5 sm:px-3.5 sm:py-1.5 rounded-lg sm:rounded-xl bg-earth-olive hover:bg-earth-oliveDark text-earth-cream font-medium text-xs shadow-sm hover:shadow transition-all active:scale-95">
+            <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v16m8-8H4"/>
+            </svg>
+            <span class="hidden sm:inline">New Note</span>
+          </button>
+          <button id="lockNoteBtn" aria-label="Note is unlocked" class="lock-control p-1.5 sm:p-2 rounded-lg sm:rounded-xl border border-earth-olive/20 dark:border-earth-darkBorder bg-white/80 dark:bg-earth-darkCard text-earth-forest dark:text-earth-cream hover:bg-earth-olive/10 transition-colors" title="Note is unlocked">
+            <!-- Unlocked icon -->
+                      <svg id="lockIconUnlocked" class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                      </svg>
+                      <!-- Locked icon (hidden by default, shown when note has a lock) -->
+                      <svg id="lockIconLocked" class="w-3.5 h-3.5 sm:w-4 sm:h-4 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        <circle cx="12" cy="16" r="1" fill="currentColor"/>
+                      </svg>
+                    </button>
+
+          <!-- Dark / Light Mode Toggle -->
+          <button id="themeToggle" aria-label="Toggle Theme" class="p-1 sm:p-2 rounded-lg sm:rounded-xl border border-earth-olive/20 dark:border-earth-darkBorder bg-white/80 dark:bg-earth-darkCard text-earth-forest dark:text-earth-cream hover:bg-earth-olive/10 dark:hover:bg-earth-olive/20 transition-colors">
+            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 hidden dark:block text-earth-terracotta" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 9h-1m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+            </svg>
+            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 block dark:hidden text-earth-forest" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Document Meta Sub-header (hidden on mobile) -->
+  <div class="hidden sm:flex max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-2 pb-1 items-center justify-between gap-3 text-xs text-earth-forest/70 dark:text-earth-cream/70 flex-shrink-0">
+    <div class="flex items-center gap-3">
+      <span class="inline-flex items-center gap-1 font-mono text-[11px] bg-earth-olive/10 dark:bg-earth-olive/20 text-earth-oliveDark dark:text-earth-terracotta px-2 py-0.5 rounded-md font-semibold">
+        UTF-8
+      </span>
+      <span class="flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span id="charCount">0 characters</span> &bull; <span id="wordCount">0 words</span>
+      </span>
+      <span class="hidden md:inline text-earth-forest/40 dark:text-earth-cream/30">|</span>
+      <span class="hidden md:inline text-earth-muted dark:text-earth-cream/60">
+        All changes sync instantly to connected peers
+      </span>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="flex items-center gap-2">
+      <button id="clearBtn" class="p-1.5 rounded-lg hover:bg-red-500/10 hover:text-red-600 dark:hover:bg-red-500/20 text-earth-forest/60 dark:text-earth-cream/60 transition-colors" title="Clear notepad content">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Center Expansive Editor Canvas -->
+  <main class="flex-1 max-w-7xl mx-auto w-full px-2 sm:px-6 lg:px-8 py-1 sm:py-2 pb-1 sm:pb-6 flex flex-col min-h-0 overflow-hidden">
+    <div class="relative flex-1 flex flex-col rounded-xl sm:rounded-2xl bg-white/90 dark:bg-earth-darkEditor border border-earth-olive/25 dark:border-earth-darkBorder shadow-xl shadow-earth-olive/5 dark:shadow-black/40 backdrop-blur-sm overflow-hidden transition-all min-h-0">
+
+      <!-- Editor Window Header Bar -->
+      <div class="h-8 sm:h-11 px-2.5 sm:px-4 bg-earth-cream/50 dark:bg-earth-darkCard border-b border-earth-olive/15 dark:border-earth-darkBorder flex items-center justify-between flex-shrink-0">
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <!-- Window Dots -->
+          <span class="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-red-400/80 inline-block"></span>
+          <span class="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-amber-400/80 inline-block"></span>
+          <span class="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-emerald-400/80 inline-block"></span>
+          <span class="ml-1 sm:ml-3 font-mono text-[10px] sm:text-xs text-earth-forest/60 dark:text-earth-cream/50 flex items-center gap-1">
+            <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-earth-olive" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+            <span id="latencyDisplay" class="text-emerald-500 font-semibold">--ms</span>
+          </span>
+        </div>
+
+        <!-- Floating Action Items inside Editor Toolbar -->
+        <div class="flex items-center gap-1 sm:gap-2">
+          <!-- Mobile-only: char/word count compact -->
+          <span class="sm:hidden text-[9px] text-earth-forest/50 dark:text-earth-cream/40 font-mono">
+            <span id="charCountMobile">0</span>c / <span id="wordCountMobile">0</span>w
+          </span>
+          <!-- Mobile-only: Clear button -->
+          <button id="clearBtnMobile" class="sm:hidden p-1 rounded-lg hover:bg-red-500/10 hover:text-red-600 text-earth-forest/50 dark:text-earth-cream/50 transition-colors" title="Clear">
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+            </svg>
+          </button>
+          <!-- Floating 'Copy content' button -->
+          <button id="copyContentFloatingBtn" class="flex items-center gap-1 px-2 sm:px-3 py-0.5 sm:py-1 text-[10px] sm:text-xs font-semibold rounded-md sm:rounded-lg bg-earth-forest text-earth-cream hover:bg-earth-olive dark:bg-earth-olive dark:hover:bg-earth-oliveDark shadow-sm hover:shadow transition-all active:scale-95" title="Copy note text">
+            <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+            </svg>
+            <span class="hidden sm:inline">Copy content</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Editor Content & Collaborative Cursors Overlay Container -->
+      <div class="relative flex-1 flex overflow-hidden min-h-0">
+        <!-- Collaborative Cursor Layer Container -->
+        <div id="cursor-container" class="absolute inset-0 pointer-events-none overflow-hidden z-20"></div>
+        <div id="viewLockOverlay" class="<%= (note.viewRequiresPin && !lockInfo.isOwner) ? '' : 'hidden' %> absolute inset-0 z-40 flex items-center justify-center bg-earth-cream/80 backdrop-blur-xl dark:bg-earth-darkBg/80">
+          <div class="pointer-events-none absolute inset-6 select-none overflow-hidden opacity-20">
+            <div class="space-y-4 font-mono text-sm text-earth-forest dark:text-earth-cream">
+              <div class="h-3.5 w-4/5 rounded-md bg-current"></div><div class="h-3.5 w-3/5 rounded-md bg-current"></div>
+              <div class="h-3.5 w-11/12 rounded-md bg-current"></div><div class="h-3.5 w-2/5 rounded-md bg-current"></div>
+              <div class="h-3.5 w-3/4 rounded-md bg-current"></div><div class="h-3.5 w-1/2 rounded-md bg-current"></div>
+              <div class="h-3.5 w-2/3 rounded-md bg-current"></div><div class="h-3.5 w-5/6 rounded-md bg-current"></div>
+            </div>
+          </div>
+          <div class="relative w-full max-w-xs mx-4 rounded-2xl border border-earth-olive/20 bg-earth-cream/98 px-5 py-6 text-center shadow-2xl dark:border-earth-darkBorder dark:bg-earth-darkCard/98 backdrop-blur-sm">
+            <!-- Lock icon visual -->
+            <div class="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-earth-olive/10 dark:bg-earth-olive/20">
+                          <svg class="h-7 w-7 text-earth-olive" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                            <circle cx="12" cy="16" r="1" fill="currentColor"/>
+                          </svg>
+                        </div>
+            <p class="text-base font-bold text-earth-forest dark:text-earth-cream">This note is view-locked</p>
+            <p class="mt-1.5 text-xs text-earth-forest/60 dark:text-earth-cream/60">Enter the 4-digit PIN to view this note's content.</p>
+            <!-- Inline PIN entry for view lock -->
+            <div id="viewLockPinGroup" class="mt-4 flex justify-center gap-3" data-pin-group="viewlock">
+              <input type="password" inputmode="numeric" maxlength="1" class="pin-digit pin-digit-lg" aria-label="PIN digit 1" autocomplete="off">
+              <input type="password" inputmode="numeric" maxlength="1" class="pin-digit pin-digit-lg" aria-label="PIN digit 2" autocomplete="off">
+              <input type="password" inputmode="numeric" maxlength="1" class="pin-digit pin-digit-lg" aria-label="PIN digit 3" autocomplete="off">
+              <input type="password" inputmode="numeric" maxlength="1" class="pin-digit pin-digit-lg" aria-label="PIN digit 4" autocomplete="off">
+            </div>
+            <p id="viewLockMessage" class="mt-2.5 hidden text-xs text-red-600 dark:text-red-400"></p>
+            <div id="viewLockSpinner" class="mt-3 hidden flex justify-center">
+              <div class="h-5 w-5 animate-spin rounded-full border-2 border-earth-olive border-t-transparent"></div>
+            </div>
+            <button id="viewLockUnlockBtn" type="button" class="mt-4 w-full rounded-xl bg-earth-olive px-4 py-2.5 text-sm font-semibold text-white hover:bg-earth-oliveDark active:scale-[0.98] transition-all shadow-sm">Unlock</button>
+          </div>
+        </div>
+        <div id="editLockNotice" class="absolute left-1/2 top-4 z-30 hidden -translate-x-1/2 rounded-xl border border-earth-terracotta/40 bg-earth-cream/95 px-4 py-3 text-center shadow-lg dark:bg-earth-darkCard/95">
+          <button id="closeEditLockNoticeBtn" type="button" class="absolute right-2 top-2 rounded-md p-1 text-earth-forest/50 hover:bg-earth-olive/10 hover:text-earth-forest dark:text-earth-cream/50 dark:hover:bg-earth-olive/20 dark:hover:text-earth-cream" aria-label="Close editing locked notice">
+            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 6l12 12M6 18L18 6"/>
+            </svg>
+          </button>
+          <p class="text-xs font-semibold text-earth-forest dark:text-earth-cream">Editing is locked</p>
+          <p class="mt-1 text-[11px] text-earth-forest/60 dark:text-earth-cream/60">Enter the PIN to unlock editing.</p>
+          <button id="unlockEditBtn" type="button" class="mt-2 rounded-lg bg-earth-olive px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-earth-oliveDark">Unlock editing</button>
+        </div>
+
+        <!-- Editable Code/Text Area -->
+        <textarea id="notepad" spellcheck="false" class="w-full h-full p-2.5 sm:p-5 font-mono text-xs sm:text-sm leading-relaxed bg-transparent text-earth-forest dark:text-earth-cream resize-none focus:outline-none focus:ring-0 border-0 selection:bg-earth-terracotta/30 selection:text-earth-forest dark:selection:text-earth-cream overflow-y-auto" placeholder="Start typing your notes here... Everyone on this link can collaborate in real-time."><%= (note.viewRequiresPin && !lockInfo.isOwner) ? '' : note.content %></textarea>
+      </div>
+
+      <!-- Live Notification Toast Bar -->
+      <div id="toastNotification" class="hidden absolute bottom-3 right-3 sm:bottom-4 sm:right-4 bg-earth-forest text-earth-cream dark:bg-earth-olive dark:text-white px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl shadow-lg border border-earth-terracotta/30 text-xs flex items-center gap-2 z-50 transition-all">
+        <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+        </svg>
+        <span id="toastMessage">Copied to clipboard!</span>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Scroll hint (links to the content below the notepad) -->
+  <a href="#how-it-works" class="flex-shrink-0 flex items-center justify-center gap-1 py-0.5 sm:py-1 text-[10px] sm:text-xs font-medium text-earth-forest/60 dark:text-earth-cream/60 hover:text-earth-olive dark:hover:text-earth-terracotta transition-colors">
+    How it works
+    <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </a>
+  </div><!-- /#appShell -->
+
+  <!-- Note lock settings modal (owner only) -->
+  <div id="lockModal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-black/40 px-4 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-2xl border border-earth-olive/20 bg-earth-cream p-5 shadow-2xl dark:border-earth-darkBorder dark:bg-earth-darkCard" role="dialog" aria-modal="true" aria-labelledby="lockModalTitle">
+      <div class="mb-4 flex items-start justify-between gap-4">
+        <div>
+          <h2 id="lockModalTitle" class="text-base font-bold text-earth-forest dark:text-earth-cream">Note access</h2>
+          <p id="lockModalSubtitle" class="mt-1 text-xs text-earth-forest/60 dark:text-earth-cream/60">Choose who needs the 4-digit PIN.</p>
+        </div>
+        <button id="closeLockModalBtn" type="button" class="rounded-lg p-1 text-lg text-earth-forest/50 hover:bg-earth-olive/10 dark:text-earth-cream/50" aria-label="Close lock settings">&times;</button>
+      </div>
+
+      <div class="space-y-2">
+        <label class="flex cursor-pointer items-center justify-between rounded-xl border border-earth-olive/15 px-3 py-2.5 dark:border-earth-darkBorder hover:bg-earth-olive/5 transition-colors">
+          <span>
+            <span class="block text-sm font-semibold text-earth-forest dark:text-earth-cream">Require PIN to view</span>
+            <span class="block text-[11px] text-earth-forest/60 dark:text-earth-cream/60">Visitors must enter the PIN before seeing content.</span>
+          </span>
+          <input id="lockViewToggle" type="checkbox" class="h-4 w-4 accent-earth-olive">
+        </label>
+        <label class="flex cursor-pointer items-center justify-between rounded-xl border border-earth-olive/15 px-3 py-2.5 dark:border-earth-darkBorder hover:bg-earth-olive/5 transition-colors">
+          <span>
+            <span class="block text-sm font-semibold text-earth-forest dark:text-earth-cream">Require PIN to edit</span>
+            <span class="block text-[11px] text-earth-forest/60 dark:text-earth-cream/60">Visitors can view, but need the PIN to edit.</span>
+          </span>
+          <input id="lockEditToggle" type="checkbox" class="h-4 w-4 accent-earth-olive">
+        </label>
+      </div>
+
+      <!-- Current PIN: only shown when note ALREADY has a lock set (hasPin=true) -->
+      <div id="currentPinSection" class="mt-4 hidden">
+        <label class="mb-1.5 block text-xs font-semibold text-earth-forest dark:text-earth-cream">Current PIN <span class="font-normal text-earth-forest/50 dark:text-earth-cream/50">(required to change settings)</span></label>
+        <div id="currentLockPin" class="flex justify-center gap-2.5" data-pin-group="current">
+          <input type="password" inputmode="numeric" maxlength="1" class="pin-digit" aria-label="Current PIN digit 1" autocomplete="off">
+          <input type="password" inputmode="numeric" maxlength="1" class="pin-digit" aria-label="Current PIN digit 2" autocomplete="off">
+          <input type="password" inputmode="numeric" maxlength="1" class="pin-digit" aria-label="Current PIN digit 3" autocomplete="off">
+          <input type="password" inputmode="numeric" maxlength="1" class="pin-digit" aria-label="Current PIN digit 4" autocomplete="off">
+        </div>
+      </div>
+
+      <!-- New PIN: shown when user is enabling a lock -->
+      <div id="newPinSection" class="mt-4 hidden">
+        <label id="newPinLabel" class="mb-1.5 block text-xs font-semibold text-earth-forest dark:text-earth-cream">Set 4-digit PIN <span class="font-normal text-earth-forest/50 dark:text-earth-cream/50">(required)</span></label>
+        <div id="newLockPin" class="flex justify-center gap-2.5" data-pin-group="new">
+          <input type="password" inputmode="numeric" maxlength="1" class="pin-digit" aria-label="New PIN digit 1" autocomplete="off">
+          <input type="password" inputmode="numeric" maxlength="1" class="pin-digit" aria-label="New PIN digit 2" autocomplete="off">
+          <input type="password" inputmode="numeric" maxlength="1" class="pin-digit" aria-label="New PIN digit 3" autocomplete="off">
+          <input type="password" inputmode="numeric" maxlength="1" class="pin-digit" aria-label="New PIN digit 4" autocomplete="off">
+        </div>
+      </div>
+
+      <p id="lockModalMessage" class="mt-3 hidden text-xs text-red-600 dark:text-red-400 text-center"></p>
+      <div class="mt-5 flex justify-end gap-2">
+        <button id="cancelLockBtn" type="button" class="rounded-lg px-3 py-2 text-xs font-semibold text-earth-forest/70 hover:bg-earth-olive/10 dark:text-earth-cream/70">Cancel</button>
+        <button id="confirmLockBtn" type="button" class="rounded-lg bg-earth-olive px-4 py-2 text-xs font-semibold text-white hover:bg-earth-oliveDark disabled:opacity-50 disabled:cursor-not-allowed transition-all">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Note unlock modal (for edit-lock only, view-lock uses inline PIN in overlay) -->
+  <div id="unlockModal" class="hidden fixed inset-0 z-[70] items-center justify-center bg-black/40 px-4 backdrop-blur-sm">
+    <div class="w-full max-w-xs rounded-2xl border border-earth-olive/20 bg-earth-cream p-5 shadow-2xl dark:border-earth-darkBorder dark:bg-earth-darkCard" role="dialog" aria-modal="true" aria-labelledby="unlockModalTitle">
+      <!-- Lock icon visual -->
+      <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-earth-olive/10 dark:bg-earth-olive/20">
+              <svg class="h-6 w-6 text-earth-olive" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                <circle cx="12" cy="16" r="1" fill="currentColor"/>
+              </svg>
+            </div>
+      <h2 id="unlockModalTitle" class="text-center text-base font-bold text-earth-forest dark:text-earth-cream">Unlock editing</h2>
+      <p id="unlockModalDescription" class="mt-1 text-center text-xs text-earth-forest/60 dark:text-earth-cream/60">Enter the 4-digit PIN to enable editing.</p>
+      <div id="unlockPin" class="mt-4 flex justify-center gap-3" data-pin-group="unlock">
+        <input type="password" inputmode="numeric" maxlength="1" class="pin-digit pin-digit-lg" aria-label="PIN digit 1" autocomplete="off">
+        <input type="password" inputmode="numeric" maxlength="1" class="pin-digit pin-digit-lg" aria-label="PIN digit 2" autocomplete="off">
+        <input type="password" inputmode="numeric" maxlength="1" class="pin-digit pin-digit-lg" aria-label="PIN digit 3" autocomplete="off">
+        <input type="password" inputmode="numeric" maxlength="1" class="pin-digit pin-digit-lg" aria-label="PIN digit 4" autocomplete="off">
+      </div>
+      <p id="unlockModalMessage" class="mt-2.5 hidden text-center text-xs text-red-600 dark:text-red-400"></p>
+      <!-- Spinner shown during PIN verification -->
+      <div id="unlockSpinner" class="mt-3 hidden flex justify-center">
+        <div class="h-5 w-5 animate-spin rounded-full border-2 border-earth-olive border-t-transparent"></div>
+      </div>
+      <div class="mt-4 flex justify-end gap-2">
+        <button id="cancelUnlockBtn" type="button" class="rounded-lg px-3 py-2 text-xs font-semibold text-earth-forest/70 hover:bg-earth-olive/10 dark:text-earth-cream/70">Cancel</button>
+        <button id="confirmUnlockBtn" type="button" class="rounded-lg bg-earth-olive px-4 py-2 text-xs font-semibold text-white hover:bg-earth-oliveDark disabled:opacity-50 transition-all">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================= -->
+  <!-- Content below the notepad (scroll down)                    -->
+  <!-- ======================================================= -->
+  <div id="about" class="flex-shrink-0 border-t border-earth-olive/15 dark:border-earth-darkBorder bg-earth-creamDark/60 dark:bg-earth-darkCard/40">
+
+    <!-- Intro -->
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20 pb-12 sm:pb-16 text-center">
+      <span class="inline-flex items-center rounded-full bg-earth-olive/10 dark:bg-earth-olive/25 px-3 py-1 text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-earth-oliveDark dark:text-earth-terracotta">Free &bull; Open source &bull; No sign-up</span>
+      <h2 class="mt-5 text-3xl sm:text-5xl font-bold tracking-tight leading-tight text-earth-forest dark:text-earth-cream">Write together, <span class="text-earth-olive dark:text-earth-terracotta">in real time.</span></h2>
+      <p class="mt-5 max-w-2xl mx-auto text-base sm:text-lg leading-relaxed text-earth-forest/70 dark:text-earth-cream/70">Collaborative Notepad is a free online notepad where everyone with the same link edits the same note at the same time. Share one link and your team, class or friends can write together instantly.</p>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});setTimeout(function(){var n=document.getElementById('notepad');if(n){n.focus({preventScroll:true});}},400);return false;" class="inline-flex items-center rounded-xl bg-earth-olive px-6 py-3 text-sm font-semibold text-earth-cream shadow-md shadow-earth-olive/20 hover:bg-earth-oliveDark active:scale-95 transition-all">Start writing</a>
+        <a href="#how-it-works" class="inline-flex items-center rounded-xl border border-earth-olive/30 dark:border-earth-darkBorder bg-white/70 dark:bg-earth-darkCard px-6 py-3 text-sm font-semibold text-earth-forest dark:text-earth-cream hover:bg-earth-olive/10 transition-colors">How it works</a>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how-it-works" class="scroll-mt-4 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-center text-earth-forest dark:text-earth-cream">How it works</h2>
+      <p class="mt-2 text-center text-sm sm:text-base text-earth-forest/60 dark:text-earth-cream/60">Three steps. About ten seconds.</p>
+      <ol class="mt-10 grid gap-4 sm:gap-6 md:grid-cols-3">
+        <% steps.forEach(function (s, n) { %>
+        <li class="rounded-2xl border border-earth-olive/20 dark:border-earth-darkBorder bg-white/80 dark:bg-earth-darkCard p-6 shadow-sm">
+          <div class="flex h-9 w-9 items-center justify-center rounded-full bg-earth-olive text-sm font-bold text-earth-cream"><%= n + 1 %></div>
+          <h3 class="mt-4 text-base font-bold text-earth-forest dark:text-earth-cream"><%= s.t %></h3>
+          <p class="mt-2 text-sm leading-relaxed text-earth-forest/70 dark:text-earth-cream/70"><%= s.d %></p>
+        </li>
+        <% }); %>
+      </ol>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="scroll-mt-4 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-center text-earth-forest dark:text-earth-cream">Everything you need, nothing you don't</h2>
+      <p class="mt-2 text-center text-sm sm:text-base text-earth-forest/60 dark:text-earth-cream/60">A simple notepad with the features that matter for writing together.</p>
+      <div class="mt-10 grid gap-4 sm:gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <% features.forEach(function (f) { %>
+        <div class="rounded-2xl border border-earth-olive/20 dark:border-earth-darkBorder bg-white/80 dark:bg-earth-darkCard p-5 shadow-sm">
+          <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-earth-olive/10 text-earth-olive dark:bg-earth-olive/25 dark:text-earth-terracotta">
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="<%= f.i %>"/></svg>
+          </div>
+          <h3 class="text-sm font-bold text-earth-forest dark:text-earth-cream"><%= f.t %></h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-earth-forest/70 dark:text-earth-cream/70"><%= f.d %></p>
+        </div>
+        <% }); %>
+      </div>
+    </section>
+
+    <!-- Use cases -->
+    <section id="use-cases" class="scroll-mt-4 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-center text-earth-forest dark:text-earth-cream">What people use it for</h2>
+      <div class="mt-10 grid gap-4 sm:gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <% useCases.forEach(function (u) { %>
+        <div class="rounded-2xl bg-earth-olive/10 dark:bg-earth-olive/15 p-5">
+          <h3 class="text-sm font-bold text-earth-forest dark:text-earth-cream"><%= u.t %></h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-earth-forest/70 dark:text-earth-cream/70"><%= u.d %></p>
+        </div>
+        <% }); %>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="scroll-mt-4 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-center text-earth-forest dark:text-earth-cream">Questions and answers</h2>
+      <div class="mt-10 space-y-3">
+        <% faqs.forEach(function (f) { %>
+        <details class="group rounded-xl border border-earth-olive/20 dark:border-earth-darkBorder bg-white/80 dark:bg-earth-darkCard px-5 py-4 shadow-sm">
+          <summary class="faq-summary flex cursor-pointer list-none items-center justify-between gap-4 text-sm sm:text-base font-semibold text-earth-forest dark:text-earth-cream">
+            <span><%= f.q %></span>
+            <svg class="h-4 w-4 flex-shrink-0 text-earth-olive dark:text-earth-terracotta transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <p class="mt-3 text-sm leading-relaxed text-earth-forest/70 dark:text-earth-cream/70"><%= f.a %></p>
+        </details>
+        <% }); %>
+      </div>
+    </section>
+
+    <!-- Final call to action -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-16 sm:pb-20">
+      <div class="rounded-3xl bg-earth-olive dark:bg-earth-oliveDark px-6 py-10 sm:py-14 text-center text-earth-cream shadow-xl shadow-earth-olive/20">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Ready to write together?</h2>
+        <p class="mt-3 text-sm sm:text-base text-earth-cream/80">Open a note, share the link and start typing. It takes a few seconds.</p>
+        <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});setTimeout(function(){var n=document.getElementById('notepad');if(n){n.focus({preventScroll:true});}},400);return false;" class="mt-7 inline-flex items-center rounded-xl bg-earth-cream px-6 py-3 text-sm font-semibold text-earth-forest shadow-md hover:bg-white active:scale-95 transition-all">Open the notepad</a>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Minimal Clean Footer -->
+  <footer class="mt-auto border-t border-earth-olive/15 dark:border-earth-darkBorder py-1.5 sm:py-3 bg-earth-cream/60 dark:bg-earth-darkBg/60 backdrop-blur-sm flex-shrink-0">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-center sm:justify-between gap-2 text-[11px] sm:text-xs text-earth-forest/70 dark:text-earth-cream/70 text-center">
+      
+      <!-- Left: Credit -->
+      <div class="flex items-center gap-2">
+        <div class="w-2 h-2 rounded-full bg-earth-burnt hidden sm:block"></div>
+        <span>2026 | Made with ❤️ by <a href="https://github.com/sh13y" target="_blank" class="font-semibold hover:underline text-earth-forest dark:text-earth-cream">sh13y</a></span>
+        <span class="hidden sm:inline text-earth-forest/40 dark:text-earth-cream/40">&bull;</span>
+        <span class="hidden sm:inline">Open Source (MIT)</span>
+      </div>
+
+      <!-- Center / Right Links -->
+      <div class="hidden sm:flex items-center gap-5 font-medium">
+        <a href="https://ko-fi.com/O4O0Z81QR" target="_blank" rel="noopener noreferrer" class="flex items-center hover:opacity-90 transition-opacity" aria-label="Buy me a coffee on Ko-fi">
+          <img height="36" style="border:0;height:36px;" src="https://storage.ko-fi.com/cdn/kofi6.png?v=6" border="0" alt="Buy Me a Coffee at ko-fi.com" />
+        </a>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Socket.IO & Modular Client Script -->
+  <script src="https://cdn.socket.io/4.7.4/socket.io.min.js"></script>
+  <script src="/js/yjs.js?v=3.0.5-lock2"></script>
+  <script src="/js/notepad.js?v=3.0.8-lock"></script>
+</body>
+</html>

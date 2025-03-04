@@ -1,0 +1,45 @@
+{
+  "files": [
+    "README.md"
+  ],
+  "imageSize": 100,
+  "commit": false,
+  "commitType": "docs",
+  "commitConvention": "angular",
+  "contributors": [
+    {
+      "login": "mdrehan369",
+      "name": "MD Rehan",
+      "avatar_url": "https://avatars.githubusercontent.com/u/121730065?v=4",
+      "profile": "https://mdrehandeveloper.xyz",
+      "contributions": [
+        "code",
+        "ideas",
+        "bug"
+      ]
+    },
+    {
+      "login": "saifxyzyz",
+      "name": "Mohammed Saif",
+      "avatar_url": "https://avatars.githubusercontent.com/u/114160449?v=4",
+      "profile": "https://github.com/saifxyzyz"
+      "contributions": [
+        "code",
+        "design"
+      "login": "Dipanjana25",
+      "name": "Dipanjana Dasgupta",
+      "avatar_url": "https://avatars.githubusercontent.com/u/95460551?v=4",
+      "profile": "https://github.com/Dipanjana25",
+      "contributions": [
+        "code",
+        "bug"
+      ]
+    }
+  ],
+  "contributorsPerLine": 7,
+  "skipCi": true,
+  "repoType": "github",
+  "repoHost": "https://github.com",
+  "projectName": "Collaborative-Notepad",
+  "projectOwner": "sh13y"
+}

@@ -1,0 +1,64 @@
+{
+  "name": "collaborative-notepad",
+  "version": "3.0.0",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "collaborative",
+    "notepad",
+    "real-time",
+    "collaboration",
+    "notes",
+    "shared-notepad",
+    "team-collaboration",
+    "socket.io",
+    "mongodb",
+    "express",
+    "websocket",
+    "note-sharing",
+    "online-notepad",
+    "collaborative-editing",
+    "open-source",
+    "free-notepad",
+    "meeting-notes",
+    "brainstorming",
+    "study-notes",
+    "remote-work",
+    "productivity",
+    "note-taking"
+  ],
+  "author": "sh13y",
+  "license": "MIT",
+  "description": "A real-time collaborative notepad application with Socket.IO for instant synchronization and MongoDB for persistent storage",
+  "dependencies": {
+    "@socket.io/mongo-adapter": "^0.3.2",
+    "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.1.0",
+    "bcrypt": "^5.1.0",
+    "body-parser": "^1.20.3",
+    "compression": "^1.7.4",
+    "connect-mongo": "^5.0.0",
+    "dotenv": "^16.4.7",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "express-rate-limit": "^8.1.0",
+    "express-session": "^1.18.2",
+    "helmet": "^7.1.0",
+    "mongodb": "^6.20.0",
+    "mongoose": "^8.9.5",
+    "node-cron": "^4.2.1",
+    "socket.io": "^4.8.1",
+    "yjs": "^13.6.33"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "nodemon": "^3.0.0"
+  },
+  "engines": {
+    "node": "26.x"
+  }
+}
